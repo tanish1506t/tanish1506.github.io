@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanish Mhatre — Web Design Portfolio</title>
+<style>
+  :root{
+    --bg:#0b1320;
+    --panel:#101b2d;
+    --line:#27406b;
+    --grid:#1a2b47;
+    --text:#dce6f5;
+    --muted:#7d92b3;
+    --signal:#4ee0c1;
+    --signal2:#ffb454;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', Arial, sans-serif;
+    line-height:1.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{animation:fadeUp .6s ease forwards;opacity:0;}
+    .reveal:nth-child(1){animation-delay:.05s;}
+    .reveal:nth-child(2){animation-delay:.15s;}
+    .reveal:nth-child(3){animation-delay:.25s;}
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(14px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+  }
+
+  a{color:var(--signal);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 6vw;
+    background:rgba(11,19,32,0.85);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;font-size:1.1rem;letter-spacing:1px;
+    color:var(--text);
+  }
+  .logo span{color:var(--signal);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.85rem;text-decoration:none;color:var(--muted);
+    letter-spacing:1px;text-transform:uppercase;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--signal);}
+  @media (max-width:680px){ nav ul{gap:14px;} nav a{font-size:.7rem;} }
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:90vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:0 6vw;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--signal);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:'';width:10px;height:10px;border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 0 0 rgba(78,224,193,.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(78,224,193,.5);}
+    70%{box-shadow:0 0 0 10px rgba(78,224,193,0);}
+    100%{box-shadow:0 0 0 0 rgba(78,224,193,0);}
+  }
+  .hero h1{
+    font-family:'Space Grotesk', 'IBM Plex Sans', sans-serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 8vw, 5.5rem);
+    line-height:1.05;
+    letter-spacing:-1px;
+    max-width:14ch;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.role{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--muted);font-size:clamp(1rem,2.4vw,1.3rem);
+    margin-top:22px;max-width:46ch;
+  }
+  .hero-actions{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.85rem;letter-spacing:1px;text-transform:uppercase;
+    padding:14px 28px;border-radius:2px;text-decoration:none;
+    border:1px solid var(--line);transition:.2s;
+  }
+  .btn-primary{background:var(--signal);color:#08131c;border-color:var(--signal);font-weight:700;}
+  .btn-primary:hover{background:#6ee9d2;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--signal);color:var(--signal);}
+
+  .trace{
+    position:absolute;right:-5%;top:50%;transform:translateY(-50%);
+    width:46vw;max-width:560px;opacity:.5;
+    pointer-events:none;
+  }
+  @media (max-width:900px){.trace{display:none;}}
+
+  /* ===== Section shell ===== */
+  section{padding:90px 6vw;border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;align-items:baseline;gap:18px;margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--signal2);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;
+    border:1px solid var(--signal2);padding:4px 10px;border-radius:2px;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;
+  }
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start;
+  }
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--muted);max-width:60ch;}
+  .about-grid p + p{margin-top:16px;}
+  .stat-rail{display:flex;flex-direction:column;gap:22px;}
+  .stat{border-left:2px solid var(--signal);padding-left:18px;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--text);}
+  .stat .label{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;}
+
+  /* ===== Skills ===== */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .skill-card{background:var(--panel);padding:26px;}
+  .skill-card h3{
+    font-family:'JetBrains Mono',monospace;font-size:.85rem;letter-spacing:2px;
+    color:var(--signal);text-transform:uppercase;margin-bottom:14px;
+  }
+  .skill-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .skill-card li{
+    font-size:.95rem;color:var(--text);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .bar{flex:1;height:4px;background:var(--grid);position:relative;border-radius:2px;overflow:hidden;margin-left:12px;}
+  .bar span{position:absolute;inset:0;background:var(--signal);border-radius:2px;width:var(--w);}
+
+  /* ===== Projects ===== */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;}
+  .project-card{
+    background:var(--panel);border:1px solid var(--line);
+    padding:28px;display:flex;flex-direction:column;gap:14px;
+    position:relative;transition:transform .25s, border-color .25s;
+  }
+  .project-card:hover{transform:translateY(-4px);border-color:var(--signal);}
+  .project-id{font-family:'JetBrains Mono',monospace;color:var(--signal2);font-size:.8rem;letter-spacing:2px;}
+  .project-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;}
+  .project-card p{color:var(--muted);font-size:.95rem;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:1px;
+    color:var(--signal);border:1px solid var(--line);padding:4px 8px;border-radius:2px;
+    text-transform:uppercase;
+  }
+
+  /* ===== Contact ===== */
+  .contact-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:28px;}
+  .contact-wrap h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3rem);max-width:18ch;}
+  .contact-links{display:flex;gap:18px;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace;font-size:.9rem;letter-spacing:1px;
+    border:1px solid var(--line);padding:12px 22px;border-radius:2px;text-decoration:none;
+    color:var(--text);transition:.2s;
+  }
+  .contact-links a:hover{border-color:var(--signal);color:var(--signal);}
+
+  footer{
+    padding:28px 6vw;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:.8rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">TM<span>//</span>portfolio</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Project</a></li>
+    <li><a href="#startup">Startup</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">Diploma in Computer Engineering · 2nd Year</div>
+  <h1 class="reveal">Tanish<span class="accent">Mhatre</span> — learning to build, design, and ship the web.</h1>
+  <p class="role reveal">Linux · Web Design · C Programming. Currently building my own web design startup.</p>
+  <div class="hero-actions reveal">
+    <a class="btn btn-primary" href="#projects">View Project</a>
+    <a class="btn btn-ghost" href="#contact">Get In Touch</a>
+  </div>
+
+  <svg class="trace" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 40 H120 V100 H260 V40 H390" stroke="#27406b" stroke-width="2"/>
+    <path d="M10 150 H180 V230 H390" stroke="#27406b" stroke-width="2"/>
+    <path d="M40 270 H150 V190 H300 V270 H390" stroke="#27406b" stroke-width="2"/>
+    <circle cx="120" cy="40" r="5" fill="#4ee0c1"/>
+    <circle cx="260" cy="100" r="5" fill="#ffb454"/>
+    <circle cx="180" cy="150" r="5" fill="#4ee0c1"/>
+    <circle cx="150" cy="270" r="5" fill="#ffb454"/>
+    <circle cx="300" cy="190" r="5" fill="#4ee0c1"/>
+  </svg>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head">
+    <span class="section-tag">01 — About</span>
+    <h2>Profile</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>I'm a 1st-year Diploma in Computer Engineering student. Over this past year I've learned Linux, C programming, and web design — and used that to build my first real micro-project, a small website built from scratch.</p>
+      <p>I'm now working on starting my own small venture designing websites for local businesses and individuals, while continuing to build my programming and design skills alongside my diploma.</p>
+    </div>
+    <div class="stat-rail">
+      <div class="stat reveal"><div class="num">1st</div><div class="label">Year of Diploma</div></div>
+      <div class="stat reveal"><div class="num">1</div><div class="label">Web design micro-project</div></div>
+      <div class="stat reveal"><div class="num">PIXELFORGE STUDIO</div><div class="label">Web design startup,Founder</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-head">
+    <span class="section-tag">02 — Skills</span>
+    <h2>Toolkit</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Programming</h3>
+      <ul>
+        <li>C Programming <div class="bar"><span style="--w:65%"></span></div></li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Web Design</h3>
+      <ul>
+        <li>HTML & CSS <div class="bar"><span style="--w:70%"></span></div></li>
+        <li>Web Page Layout <div class="bar"><span style="--w:60%"></span></div></li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Tools</h3>
+      <ul>
+        <li>Linux <div class="bar"><span style="--w:60%"></span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="projects">
+  <div class="section-head">
+    <span class="section-tag">03 — Project</span>
+    <h2>Micro Project</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <a href="https://celebrated-bunny-7fbc2f.netlify.app/">  <iframe src="https://celebrated-bunny-7fbc2f.netlify.app/"  style="width:100%;border:1px solid var(--line);border-radius:2px; height: 500px;"></iframe> 
+      <div class="project-id">PRJ / 01</div>
+      <h3>Web Design Micro-Project</h3>
+      <p>A small website built as a first hands-on project, applying HTML and CSS fundamentals to design and lay out a complete page.</p></a>
+      <div class="tag-row">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Web Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STARTUP -->
+<section id="startup">
+  <div class="section-head">
+    <span class="section-tag">04 — Startup</span>
+    <h2>What I'm Building</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>Alongside my diploma, I'm starting a small web design venture — helping individuals and local businesses get a clean, simple website online. The goal is to take on small real-world projects, improve my design and development skills, and build a portfolio of client work.</p>
+    </div>
+  </div>
+
+  <div class="projects-grid" style="margin-top:40px;">
+    <div class="project-card">
+      <div class="project-id">CLIENT / 01</div>
+      
+
+      <div class="section-head">
+    <span class="section-tag">04 — Startup</span>
+    <h2>COMING SOON</h2>
+  </div>
+
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-head">
+    <span class="section-tag">05 — Contact</span>
+    <h2>Let's Connect</h2>
+  </div>
+  <div class="contact-wrap">
+    <h2>Open to small web design projects and collaborations.</h2>
+    <div class="contact-links">
+      <a href="mailto:tanish1506t@gmail.com.com">Email</a>
+      <a href="https://github.com/tanish1506t">GitHub</a>
+      <a href="https://www.linkedin.com/in/tanish-mhatre-226aa0415">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Tanish Mhatre.ALL RIGHTS reserved.</div>
+  <div>Diploma in Computer Engineering — 2nd  Year</div>
+</footer>
+
+</body>
+</html>
